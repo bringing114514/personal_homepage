@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄文粲 - 个人主页</title>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式与变量 */
+        :root {
+            --primary-color: #165DFF;
+            --secondary-color: #4080FF;
+            --text-dark: #1D2129;
+            --text-gray: #4E5969;
+            --text-light: #86909C;
+            --bg-light: #F2F3F5;
+            --bg-white: #FFFFFF;
+            --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            --card-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px 0;
+        }
+
+        /* 容器与布局 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏 */
+        .nav {
+            position: sticky;
+            top: 0;
+            background: var(--bg-white);
+            border-radius: var(--card-radius);
+            padding: 12px 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--card-radius);
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        /* 头部区域 */
+        .header-card {
+            text-align: center;
+            padding: 40px 28px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: 600;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            background: rgba(22, 93, 255, 0.1);
+            color: var(--primary-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .motto {
+            color: var(--text-gray);
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        /* 基本信息网格 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .info-item i {
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .info-label {
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: var(--text-dark);
+            word-break: break-word;
+        }
+
+        /* 技能与课程 */
+        .skill-group {
+            margin-bottom: 20px;
+        }
+
+        .skill-group-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-item {
+            background: var(--bg-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-level {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .course-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .course-item {
+            background: rgba(22, 93, 255, 0.08);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* 经历、项目、获奖列表 */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .timeline-item {
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% - 24px);
+            background: var(--bg-light);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .item-time {
+            color: var(--text-light);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .item-desc {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* 证书列表 */
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cert-item {
+            background: var(--bg-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cert-item i {
+            color: var(--primary-color);
+        }
+
+        /* 个性化区域 */
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .hobby-item {
+            background: rgba(22, 93, 255, 0.08);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .personal-slogan {
+            color: var(--text-gray);
+            font-size: 15px;
+            line-height: 1.8;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .header-card {
+                padding: 30px 20px;
+            }
+
+            .name {
+                font-size: 26px;
+            }
+
+            .nav {
+                gap: 12px;
+                padding: 10px 16px;
+            }
+
+            .nav a {
+                font-size: 13px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 导航锚点 -->
+        <nav class="nav">
+            <a href="#header">首页</a>
+            <a href="#info">基本信息</a>
+            <a href="#skill">技能课程</a>
+            <a href="#experience">实践经历</a>
+            <a href="#award">获奖证书</a>
+            <a href="#project">学习成果</a>
+            <a href="#personal">关于我</a>
+        </nav>
+
+        <!-- 头部区域 -->
+        <section id="header" class="card header-card">
+            <div class="avatar">
+                <!-- 占位头像，可替换为自己的图片链接 -->
+                <img src="https://picsum.photos/200/200" alt="黄文粲的头像">
+            </div>
+            <h1 class="name">黄文粲</h1>
+            <div class="tags">
+                <span class="tag">电子科技大学成都学院大二学生</span>
+                <span class="tag">前端开发学习者</span>
+                <span class="tag">数据分析爱好者</span>
+            </div>
+            <p class="motto">以代码筑梦，以数据明理，在学习中稳步前行</p>
+        </section>
+
+        <!-- 基本信息卡 -->
+        <section id="info" class="card">
+            <h2 class="card-title">基本信息</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-school"></i>
+                    <span class="info-label">学校：</span>
+                    <span class="info-value">电子科技大学成都学院</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-building"></i>
+                    <span class="info-label">学院：</span>
+                    <span class="info-value">计算机学院</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-book"></i>
+                    <span class="info-label">专业：</span>
+                    <span class="info-value">软件工程</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span class="info-label">学历：</span>
+                    <span class="info-value">本科</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-calendar"></i>
+                    <span class="info-label">学制：</span>
+                    <span class="info-value">2024级 | 预计2028年毕业</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <span class="info-label">邮箱：</span>
+                    <span class="info-value">3409313057@qq.com</span>
+                </div>
+                <!-- 已替换为你的真实GitHub主页 -->
+                <div class="info-item">
+                    <i class="fab fa-github"></i>
+                    <span class="info-label">GitHub：</span>
+                    <span class="info-value">https://github.com/bringing114514</span>
+                </div>
+                <!-- 微信信息 -->
+                <div class="info-item">
+                    <i class="fab fa-weixin"></i>
+                    <span class="info-label">微信：</span>
+                    <span class="info-value">wxid_jg9defoyqq6p22（仅交流学习）</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 专业技能 & 核心课程 -->
+        <section id="skill" class="card">
+            <h2 class="card-title">专业技能 & 核心课程</h2>
+            
+            <div class="skill-group">
+                <h3 class="skill-group-title">技术技能</h3>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        Python <span class="skill-level">掌握</span>
+                    </div>
+                    <div class="skill-item">
+                        HTML/CSS <span class="skill-level">基础</span>
+                    </div>
+                    <div class="skill-item">
+                        SQL <span class="skill-level">基础</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3 class="skill-group-title">非技术技能</h3>
+                <div class="skill-list">
+                    <div class="skill-item">PPT制作</div>
+                    <div class="skill-item">文案整理</div>
+                    <div class="skill-item">数据分析思维</div>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3 class="skill-group-title">核心课程</h3>
+                <div class="course-list">
+                    <div class="course-item">Python Web</div>
+                    <div class="course-item">C语言</div>
+                    <div class="course-item">数据结构</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 校园实践 / 经历 -->
+        <section id="experience" class="card">
+            <h2 class="card-title">校园实践经历</h2>
+            <div class="timeline-list">
+                <div class="timeline-item">
+                    <div class="item-title">班级学习委员</div>
+                    <div class="item-time">2024.09-至今</div>
+                    <div class="item-desc">负责作业收发、学习资料整理与同学答疑，搭建班级学习交流渠道，协助老师完成日常教学相关工作</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="item-title">计算机学院新媒体部干事</div>
+                    <div class="item-time">2024.10-至今</div>
+                    <div class="item-desc">协助运营学院官方公众号，编辑技术科普推文与学院活动宣传内容，参与推文排版与视觉优化</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="item-title">软件工程小组项目组长</div>
+                    <div class="item-time">2025.03-2025.06</div>
+                    <div class="item-desc">组织组员完成课程小项目开发，统筹需求分析、任务分工与进度管控，保障项目按时交付，提升了团队协作与项目管理能力</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 竞赛 / 获奖 / 证书 -->
+        <section id="award" class="card">
+            <h2 class="card-title">证书成果</h2>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <i class="fas fa-certificate"></i>
+                    CET-4（480分）
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-certificate"></i>
+                    全国计算机二级（Python）
+                </div>
+            </div>
+        </section>
+
+        <!-- 学习 / 项目成果 & 学习计划 -->
+        <section id="project" class="card">
+            <h2 class="card-title">学习成果 & 成长计划</h2>
+            <div class="timeline-list">
+                <div class="timeline-item">
+                    <div class="item-title">校园二手交易平台原型设计</div>
+                    <div class="item-time">课程设计项目</div>
+                    <div class="item-desc">使用Figma完成全流程设计，独立完成需求分析、用户画像梳理、页面设计与交互原型搭建，完整覆盖校园二手交易核心场景</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h3 class="skill-group-title">学习成长计划</h3>
+                <div class="item-desc" style="margin-top: 10px;">
+                    正在系统学习JavaWeb框架，深入掌握后端开发核心技能；计划2026年考取软件设计师证书，持续深耕软件工程领域，在实践中积累项目经验，提升专业核心竞争力。
+                </div>
+            </div>
+        </section>
+
+        <!-- 个性化补充 -->
+        <section id="personal" class="card">
+            <h2 class="card-title">关于我</h2>
+            <div class="hobby-list">
+                <div class="hobby-item">
+                    <i class="fas fa-code"></i>
+                    编程
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-book-open"></i>
+                    阅读
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-camera"></i>
+                    摄影
+                </div>
+            </div>
+            <div class="personal-slogan">
+                深耕专业技能，保持学习热忱，在实践中积累成长。<br>
+                以代码为笔，以热爱为墨，书写属于自己的青春篇章。
+            </div>
+            <!-- 已替换为你的真实仓库地址 -->
+            <div>
+                <h3 class="skill-group-title">个人主页仓库地址</h3>
+                <div class="item-desc" style="margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <i class="fab fa-github" style="color: var(--primary-color);"></i>
+                    <a href="https://github.com/bringing114514/personal_homepage" target="_blank" style="color: var(--primary-color); text-decoration: none; word-break: break-all;">
+                        https://github.com/bringing114514/personal_homepage
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <p>© 2025 黄文粲 | 个人主页</p>
+            <p style="margin-top: 4px;">最后更新时间：2025年3月</p>
+        </footer>
+    </div>
+
+    <!-- 简单交互JS -->
+    <script>
+        // 导航栏滚动高亮（可选增强）
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = 'var(--text-gray)';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--primary-color)';
+                    link.style.fontWeight = '500';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
